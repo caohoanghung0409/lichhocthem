@@ -163,6 +163,27 @@
       }
     }
 
+    @media (max-width: 767px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+      html:not(.is-native-apk) body {
+        height: var(--mobile-visible-height, 100dvh);
+        max-height: var(--mobile-visible-height, 100dvh);
+      }
+    }
+
+    @media (max-width: 767px) and (max-height: 560px),
+           (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+      html:not(.is-native-apk) body {
+        min-height: var(--mobile-visible-height, 100dvh) !important;
+      }
+
+      html:not(.is-native-apk) .main-layout-container,
+      html:not(.is-native-apk) .schedule-main-content,
+      html:not(.is-native-apk) #schedule-wrapper {
+        flex: 1 0 auto !important;
+        overflow: visible !important;
+      }
+    }
+
     /* VUỐT XUỐNG ĐỂ LÀM MỚI (PULL TO REFRESH) */
     .ptr-box {
       overflow: hidden;

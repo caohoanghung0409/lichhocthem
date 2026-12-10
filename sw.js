@@ -1,5 +1,5 @@
 // Service Worker cho PWA Lịch Học Thêm
-const CACHE_NAME = 'lichhoc-pwa-v26';
+const CACHE_NAME = 'lichhoc-pwa-v27';
 
 const STATIC_ASSETS = [
   './',
