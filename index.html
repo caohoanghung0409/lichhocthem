@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
   <title>Lịch Học 2 Công Chúa</title>
   
   <link rel="manifest" href="manifest.json">
@@ -72,10 +72,76 @@
       }
     }
 
+    /* TỐI ƯU HIỂN THỊ FULL MÀN HÌNH TRÊN ĐIỆN THOẠI & APK (KHÔNG ẢNH HƯỞNG MÁY TÍNH >= 768px) */
+    @media (max-width: 767px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+      html {
+        height: 100%;
+        overflow: hidden;
+      }
+      body {
+        height: 100%;
+        height: var(--mobile-vh, 100dvh);
+        max-height: var(--mobile-vh, 100dvh);
+        overflow: hidden;
+        padding-top: max(4px, env(safe-area-inset-top, 0px));
+        padding-bottom: max(4px, env(safe-area-inset-bottom, 0px));
+        padding-left: max(8px, env(safe-area-inset-left, 0px));
+        padding-right: max(8px, env(safe-area-inset-right, 0px));
+      }
+      .main-layout-container,
+      .schedule-main-content {
+        flex: 1 1 0%;
+        min-height: 0;
+      }
+      #schedule-wrapper {
+        flex: 1 1 0%;
+        min-height: 0;
+        margin-bottom: 4px;
+      }
+      .bottom-action-container {
+        margin: 2px 0 4px 0;
+        padding-bottom: 0;
+      }
+      .app-footer {
+        padding: 3px 0 2px 0;
+      }
+    }
+
+    /* App APK Android đã tự chừa vùng an toàn cho thanh trạng thái & thanh điều hướng trong MainActivity */
+    html.is-native-apk {
+      height: 100%;
+      overflow: hidden;
+    }
+    html.is-native-apk body {
+      height: 100%;
+      height: var(--mobile-vh, 100%);
+      max-height: var(--mobile-vh, 100%);
+      overflow: hidden;
+      padding-top: 4px !important;
+      padding-bottom: 4px !important;
+      padding-left: 8px !important;
+      padding-right: 8px !important;
+    }
+    html.is-native-apk .main-layout-container,
+    html.is-native-apk .schedule-main-content,
+    html.is-native-apk #schedule-wrapper {
+      flex: 1 1 0%;
+      min-height: 0;
+    }
+    html.is-native-apk .bottom-action-container {
+      margin: 2px 0 4px 0 !important;
+      padding-bottom: 0 !important;
+    }
+    html.is-native-apk .app-footer {
+      padding: 3px 0 2px 0 !important;
+    }
+
     /* Khi màn hình quá thấp (điện thoại xoay ngang landscape < 560px) cho phép toàn trang cuộn mượt mà */
     @media (max-height: 560px) {
-      html, body {
+      html, body,
+      html.is-native-apk, html.is-native-apk body {
         height: auto !important;
+        max-height: none !important;
         min-height: 100% !important;
         overflow-y: auto !important;
       }
@@ -401,6 +467,16 @@
       transform: scale(1.18);
       box-shadow: 0 4px 12px rgba(219, 39, 119, 0.4);
     }
+    @media (max-width: 360px) {
+      .app-header { padding-inline: 4px; }
+      .header-title-badge { gap: 3px; }
+      .header-avatar-left,
+      .header-avatar-right { width: 29px; height: 29px; }
+      .header-title-badge .header-gradient-title {
+        font-size: clamp(0.8rem, 4.1vw, 0.95rem);
+      }
+    }
+
     @keyframes avatarFloatLeft {
       0%, 100% { transform: translateY(0) rotate(0deg); }
       50% { transform: translateY(-2.5px) rotate(-7deg); }
@@ -670,7 +746,7 @@
     .days-track::-webkit-scrollbar { display: none; }
 
     /* CỘT DỌC BÊN TRÁI TRÊN MÁY TÍNH / IPAD / MÀN HÌNH RỘNG (CÁCH 1 CÂU 4) */
-    @media (min-width: 768px) {
+    @media (min-width: 768px) and (min-height: 561px), (min-width: 768px) and (hover: hover), (min-width: 768px) and (pointer: fine) {
       .app-header,
       .princess-profile-nav,
       .main-layout-container,
@@ -2343,6 +2419,20 @@
     }
     @media (min-width: 600px) { .modal-sheet { border-radius: 16px; max-height: 88vh; } }
 
+    @media (max-width: 767px), (hover: none) and (pointer: coarse) {
+      .modal-overlay {
+        top: var(--mobile-visible-top, 0px);
+        bottom: auto;
+        height: var(--mobile-visible-height, 100dvh);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .modal-sheet {
+        max-height: 100%;
+        transition: background-color 0.25s ease, border-color 0.25s ease;
+      }
+    }
+
     .modal-sheet.theme-kfc { border-color: #87CEFF; background: #f0f9ff; }
     .modal-sheet.theme-pepsi { border-color: #FFD1DC; background: #fffbfc; }
 
@@ -2612,6 +2702,42 @@
       transform: translateY(0);
     }
   </style>
+  <script>
+    (function () {
+      function syncMobileViewportHeight() {
+        var isApk = !!window.AndroidBridge;
+        if (isApk) {
+          document.documentElement.classList.add('is-native-apk');
+        }
+        var root = document.documentElement;
+        var compact = window.matchMedia(
+          '(max-width: 767px), (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 560px)'
+        ).matches;
+        if (!compact && !isApk) {
+          root.style.removeProperty('--mobile-vh');
+          root.style.removeProperty('--mobile-visible-height');
+          root.style.removeProperty('--mobile-visible-top');
+          return;
+        }
+
+        var viewport = window.visualViewport;
+        var height = viewport ? viewport.height : window.innerHeight;
+        var top = viewport ? viewport.offsetTop : 0;
+        root.style.setProperty('--mobile-vh', window.innerHeight + 'px');
+        root.style.setProperty('--mobile-visible-height', height + 'px');
+        root.style.setProperty('--mobile-visible-top', top + 'px');
+      }
+      syncMobileViewportHeight();
+      window.addEventListener('resize', syncMobileViewportHeight, { passive: true });
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncMobileViewportHeight, 150);
+      }, { passive: true });
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncMobileViewportHeight, { passive: true });
+        window.visualViewport.addEventListener('scroll', syncMobileViewportHeight, { passive: true });
+      }
+    })();
+  </script>
 </head>
 <body>
 
