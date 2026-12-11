@@ -6,7 +6,7 @@
   <title>Lịch Học 2 Công Chúa</title>
   
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0f766e">
+  <meta name="theme-color" content="#23463b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Lịch Học">
@@ -18,12 +18,12 @@
 
   <style>
     :root {
-      --bg-base: #f8fafc;
+      --bg-base: #f7f3ea;
       --card-bg: #ffffff;
-      --border-subtle: #edf2f7;
+      --border-subtle: #e9e2d3;
 
-      --text-main: #0f172a;
-      --text-muted: #64748b;
+      --text-main: #20332c;
+      --text-muted: #52635b;
       
       --kfc-accent: #87CEFF;
       --kfc-badge-bg: #e0f2fe;
@@ -50,7 +50,7 @@
       height: 100vh;
       height: 100dvh;
       overflow: hidden;
-      background: linear-gradient(160deg, #f0fdf9 0%, #e0f2fe 100%);
+      background: linear-gradient(160deg, #fbf7ed 0%, #e7eee8 100%);
     }
 
     body {
@@ -210,13 +210,13 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      border: 1.5px solid #ccfbf1;
+      border: 1.5px solid #e3d8bc;
       padding: 5px 14px;
       border-radius: 50px;
-      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.16);
+      box-shadow: 0 4px 14px rgba(35, 70, 59, 0.16);
       font-size: 0.74rem;
       font-weight: 700;
-      color: #0f766e;
+      color: #23463b;
     }
     .ptr-icon {
       font-size: 0.95rem;
@@ -229,8 +229,8 @@
       line-height: 1;
     }
     .ptr-icon.spin {
-      border: 2px solid #ccfbf1;
-      border-top-color: #0d9488;
+      border: 2px solid #e3d8bc;
+      border-top-color: #365f50;
       border-radius: 50%;
       animation: ptrRotate 0.7s linear infinite;
       font-size: 0;
@@ -307,8 +307,8 @@
     /* Rung lắc & lóe sáng tab chip khi chạm giới hạn */
     @keyframes chipBoundaryWiggle {
       0%, 100% { transform: scale(1) translateX(0); }
-      20% { transform: scale(1.14) translateX(5px); box-shadow: 0 0 18px rgba(15, 118, 110, 0.85); filter: brightness(1.2); }
-      40% { transform: scale(1.14) translateX(-5px); box-shadow: 0 0 18px rgba(15, 118, 110, 0.85); filter: brightness(1.2); }
+      20% { transform: scale(1.14) translateX(5px); box-shadow: 0 0 18px rgba(35, 70, 59, 0.85); filter: brightness(1.2); }
+      40% { transform: scale(1.14) translateX(-5px); box-shadow: 0 0 18px rgba(35, 70, 59, 0.85); filter: brightness(1.2); }
       60% { transform: scale(1.08) translateX(3px); }
       80% { transform: scale(1.04) translateX(-1px); }
     }
@@ -337,7 +337,7 @@
       opacity: 0;
       pointer-events: none;
       z-index: 9999;
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 118, 110, 0.96));
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(35, 70, 59, 0.96));
       color: #ffffff;
       padding: 8px 20px;
       border-radius: 50px;
@@ -363,12 +363,12 @@
     @keyframes tabBlinkPulse {
       0%, 100% {
         opacity: 1;
-        box-shadow: 0 0 12px rgba(15, 118, 110, 0.65), 0 3px 8px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 0 12px rgba(35, 70, 59, 0.65), 0 3px 8px rgba(0, 0, 0, 0.2);
         filter: brightness(1.05);
       }
       50% {
         opacity: 0.36;
-        box-shadow: 0 0 2px rgba(15, 118, 110, 0.1);
+        box-shadow: 0 0 2px rgba(35, 70, 59, 0.1);
         filter: brightness(0.85);
       }
     }
@@ -389,9 +389,9 @@
       background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(204, 251, 241, 0.85);
+      border: 1.5px solid rgba(227, 216, 188, 0.85);
       border-radius: 18px;
-      box-shadow: 0 3px 12px rgba(15, 118, 110, 0.06);
+      box-shadow: 0 3px 12px rgba(35, 70, 59, 0.06);
     }
     .header-left-slot {
       flex: 1 1 0;
@@ -513,7 +513,7 @@
       font-size: 1.08rem;
       font-weight: 900;
       letter-spacing: 0.3px;
-      background: linear-gradient(120deg, #0284c7 0%, #0d9488 48%, #db2777 100%);
+      background: linear-gradient(120deg, #23463b 0%, #365f50 56%, #805c32 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-transform: uppercase;
@@ -527,13 +527,13 @@
       gap: 4px;
       margin-top: 2px;
       background: #ffffff;
-      border: 1px solid #ccfbf1;
+      border: 1px solid #e3d8bc;
       padding: 1px 8px;
       border-radius: 50px;
       font-size: 0.68rem;
       font-weight: 700;
-      color: #0f766e;
-      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.05);
+      color: #23463b;
+      box-shadow: 0 1px 3px rgba(35, 70, 59, 0.05);
       line-height: 1.2;
       white-space: nowrap !important;
       cursor: pointer;
@@ -542,13 +542,13 @@
     }
     .header-date-pill:hover {
       background: #f0fdfa;
-      border-color: #0f766e;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.15);
+      border-color: #23463b;
+      box-shadow: 0 2px 6px rgba(35, 70, 59, 0.15);
       transform: translateY(-1px);
     }
     .header-date-dropdown-arrow {
       font-size: 0.52rem;
-      color: #0f766e;
+      color: #23463b;
       opacity: 0.75;
       margin-left: 1px;
     }
@@ -574,7 +574,7 @@
 
     .btn-notif {
       background: #ffffff;
-      border: 1px solid #ccfbf1;
+      border: 1px solid #e3d8bc;
       border-radius: 12px;
       width: 34px;
       height: 34px;
@@ -583,7 +583,7 @@
       justify-content: center;
       cursor: pointer;
       font-size: 1.05rem;
-      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.08);
+      box-shadow: 0 2px 6px rgba(35, 70, 59, 0.08);
       transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
     .btn-notif:active { transform: scale(0.9); }
@@ -604,7 +604,7 @@
       justify-content: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.85);
-      border: 1.5px solid rgba(204, 251, 241, 0.9);
+      border: 1.5px solid rgba(227, 216, 188, 0.9);
       padding: 5px 6px;
       border-radius: 50px;
       font-size: 0.72rem;
@@ -632,8 +632,8 @@
       color: var(--pepsi-badge-text) !important;
     }
     .profile-nav-btn.active.both {
-      border-color: #0d9488 !important;
-      color: #0f766e !important;
+      border-color: #365f50 !important;
+      color: #23463b !important;
     }
 
     .profile-nav-avatar {
@@ -679,7 +679,7 @@
       gap: 6px;
       margin-bottom: 6px;
       background: rgba(255, 255, 255, 0.95);
-      border: 1px solid #ccfbf1;
+      border: 1px solid #e3d8bc;
       padding: 4px 6px;
       border-radius: 12px;
       box-shadow: 0 2px 8px rgba(13, 148, 136, 0.06);
@@ -692,7 +692,7 @@
       border-radius: 8px;
       border: 1px solid #99f6e4;
       background: #f0fdfa;
-      color: #0f766e;
+      color: #23463b;
       font-size: 0.72rem;
       font-weight: 800;
       cursor: pointer;
@@ -703,9 +703,9 @@
       flex-shrink: 0;
     }
     .week-nav-btn:hover {
-      background: #0f766e;
+      background: #23463b;
       color: #ffffff;
-      border-color: #0f766e;
+      border-color: #23463b;
       transform: scale(1.08);
     }
     .week-nav-btn:active {
@@ -730,7 +730,7 @@
     .week-nav-title {
       font-size: 0.76rem;
       font-weight: 800;
-      color: #0f766e;
+      color: #23463b;
       letter-spacing: 0.2px;
     }
     .week-nav-range {
@@ -795,10 +795,10 @@
         flex-direction: column;
         gap: 8px;
         background: rgba(255, 255, 255, 0.88);
-        border: 1px solid #ccfbf1;
+        border: 1px solid #e3d8bc;
         padding: 10px 8px;
         border-radius: 16px;
-        box-shadow: 0 4px 18px rgba(15, 118, 110, 0.08);
+        box-shadow: 0 4px 18px rgba(35, 70, 59, 0.08);
         box-sizing: border-box;
         overflow-y: auto;
         scrollbar-width: none;
@@ -847,8 +847,8 @@
         flex-direction: row;
         justify-content: space-between;
         align-items: center;
-        border-top: 1px solid rgba(204, 251, 241, 0.9);
-        border-left: 4.5px solid var(--day-c, #0f766e);
+        border-top: 1px solid rgba(227, 216, 188, 0.9);
+        border-left: 4.5px solid var(--day-c, #23463b);
       }
       .day-chip:not(.mode-pill) .day-chip-name {
         font-size: 0.78rem;
@@ -858,8 +858,8 @@
         margin-top: 0;
       }
       .day-chip.is-current-day:not(.active) {
-        border-top: 1px solid var(--day-c, #0f766e) !important;
-        border-left: 5px solid var(--day-c, #0f766e) !important;
+        border-top: 1px solid var(--day-c, #23463b) !important;
+        border-left: 5px solid var(--day-c, #23463b) !important;
       }
     }
     
@@ -869,8 +869,8 @@
       min-height: 38px;
       padding: 3px 6px;
       background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(204, 251, 241, 0.9);
-      color: #115e59;
+      border: 1px solid rgba(227, 216, 188, 0.9);
+      color: #2c4e43;
       border-radius: 11px;
       display: flex;
       flex-direction: column;
@@ -902,23 +902,23 @@
 
     /* Khi chưa chọn: có viền trên và chữ màu riêng của ngày */
     .day-chip:not(.mode-pill) {
-      border-top: 3px solid var(--day-c, #0f766e);
+      border-top: 3px solid var(--day-c, #23463b);
     }
     .day-chip:not(.mode-pill):not(.active) .day-chip-name {
-      color: var(--day-c, #115e59);
+      color: var(--day-c, #2c4e43);
     }
 
     /* Khi ĐƯỢC CHỌN (Active) */
     .day-chip.mode-pill.active {
-      background: #0f766e !important;
+      background: #23463b !important;
       color: #ffffff !important;
-      border-color: #0f766e !important;
-      box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+      border-color: #23463b !important;
+      box-shadow: 0 3px 8px rgba(35, 70, 59, 0.25);
       transform: translateY(-1px);
     }
     .day-chip:not(.mode-pill).active {
-      background: var(--day-c, #0f766e) !important;
-      border-color: var(--day-c, #0f766e) !important;
+      background: var(--day-c, #23463b) !important;
+      border-color: var(--day-c, #23463b) !important;
       color: #ffffff !important;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
       transform: translateY(-1px);
@@ -937,12 +937,12 @@
     }
 
     .day-chip.is-current-day:not(.active) {
-      border: 1.5px solid var(--day-c, #0f766e) !important;
-      border-top: 3px solid var(--day-c, #0f766e) !important;
+      border: 1.5px solid var(--day-c, #23463b) !important;
+      border-top: 3px solid var(--day-c, #23463b) !important;
       background: var(--day-bg, #f0fdfa) !important;
     }
     .day-chip.is-current-day:not(.active) .day-chip-name {
-      color: var(--day-c, #0f766e) !important;
+      color: var(--day-c, #23463b) !important;
       font-weight: 800 !important;
     }
 
@@ -1162,7 +1162,7 @@
       background: rgba(240, 253, 250, 0.96);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1.5px solid rgba(15, 118, 110, 0.15);
+      border-bottom: 1.5px solid rgba(35, 70, 59, 0.15);
     }
     .schedule-list-title-box {
       display: flex;
@@ -1180,7 +1180,7 @@
     .schedule-list-main-title {
       font-size: 0.76rem;
       font-weight: 800;
-      color: #0f766e;
+      color: #23463b;
       letter-spacing: 0.5px;
       text-transform: uppercase;
     }
@@ -1190,8 +1190,8 @@
       color: #64748b;
     }
     .schedule-list-counter {
-      background: #ccfbf1;
-      color: #0f766e;
+      background: #e3d8bc;
+      color: #23463b;
       border: 1px solid #99f6e4;
       font-size: 0.65rem;
       font-weight: 800;
@@ -1255,14 +1255,14 @@
     .no-lesson-sub-text {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #0f766e;
+      color: #23463b;
       line-height: 1.3;
     }
 
     .smart-forward-notice {
       background: #ffffff;
-      border: 1px solid #ccfbf1;
-      color: #0f766e;
+      border: 1px solid #e3d8bc;
+      color: #23463b;
       font-size: 0.8rem;
       font-weight: 700;
       padding: 12px 14px;
@@ -1271,13 +1271,13 @@
       display: flex;
       flex-direction: column;
       gap: 5px;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.05);
+      box-shadow: 0 4px 12px rgba(35, 70, 59, 0.05);
       text-align: center;
     }
     .smart-forward-badge {
       display: inline-block;
       background: #f0fdf9;
-      color: #0d9488;
+      color: #365f50;
       border: 1px solid #99f6e4;
       padding: 2px 9px;
       border-radius: 50px;
@@ -1290,20 +1290,20 @@
     .day-group-header {
       font-size: 0.8rem;
       font-weight: 800;
-      color: #0f766e;
+      color: #23463b;
       margin: 10px 0 6px 2px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding: 5px 8px;
-      background: rgba(204, 251, 241, 0.45);
+      background: rgba(227, 216, 188, 0.45);
       border-radius: 9px;
-      border-left: 3px solid #0f766e;
+      border-left: 3px solid #23463b;
     }
     .child-label-badge {
       font-size: 0.68rem;
       background: #ffffff;
-      color: #0f766e;
+      color: #23463b;
       padding: 2px 7px;
       border-radius: 50px;
       font-weight: 800;
@@ -1729,7 +1729,7 @@
     .time-start-24 {
       font-size: 0.94rem;
       font-weight: 800;
-      color: #0f766e;
+      color: #23463b;
       line-height: 1;
     }
     .time-sep-icon {
@@ -1740,15 +1740,15 @@
     }
     .time-end-24 {
       font-size: 0.94rem;
-      color: #0f766e;
+      color: #23463b;
       font-weight: 800;
       line-height: 1;
     }
     .time-duration-chip {
       font-size: 0.55rem;
       font-weight: 700;
-      color: #0f766e;
-      background: #ccfbf1;
+      color: #23463b;
+      background: #e3d8bc;
       padding: 1px 4px;
       border-radius: 4px;
       margin-top: 2px;
@@ -1927,7 +1927,7 @@
       z-index: 5;
     }
     .btn-add-bottom {
-      background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%);
+      background: linear-gradient(135deg, #365f50 0%, #23463b 100%);
       color: #ffffff;
       border: none;
       border-radius: 12px;
@@ -1938,7 +1938,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+      box-shadow: 0 3px 10px rgba(35, 70, 59, 0.22);
       white-space: nowrap;
       transition: all 0.2s ease;
     }
@@ -1948,10 +1948,10 @@
       flex-shrink: 0;
       text-align: center;
       padding: 2px 0 max(2px, env(safe-area-inset-bottom)) 0;
-      border-top: 1px solid #ccfbf1;
+      border-top: 1px solid #e3d8bc;
       font-size: 0.68rem;
       font-weight: 600;
-      color: #115e59;
+      color: #2c4e43;
       opacity: 0.8;
     }
 
@@ -2005,7 +2005,7 @@
       box-sizing: border-box;
       transition: all 0.2s;
     }
-    .pass-input:focus { border-color: #0f766e; }
+    .pass-input:focus { border-color: #23463b; }
     .pass-input.is-invalid {
       border-color: #ef4444 !important;
       background: #fef2f2 !important;
@@ -2247,7 +2247,7 @@
     .baby-gallery-counter {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #0f766e;
+      color: #23463b;
     }
     .baby-gallery-rotate-btn {
       display: inline-flex;
@@ -2257,7 +2257,7 @@
       border-radius: 20px;
       border: 1px solid #cbd5e1;
       background: #ffffff;
-      color: #0f766e;
+      color: #23463b;
       font-size: 0.78rem;
       font-weight: 750;
       cursor: pointer;
@@ -2296,7 +2296,7 @@
       border-radius: 50%;
       border: 1px solid #cbd5e1;
       background: #ffffff;
-      color: #0f766e;
+      color: #23463b;
       font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
@@ -2376,7 +2376,7 @@
     }
     .gallery-progress-bar {
       height: 100%;
-      background: linear-gradient(90deg, #0f766e, #14b8a6);
+      background: linear-gradient(90deg, #23463b, #14b8a6);
       border-radius: 4px;
       transition: width 0.22s ease;
     }
@@ -2400,7 +2400,7 @@
     .gallery-dot.active {
       width: 24px;
       border-radius: 10px;
-      background: #0f766e;
+      background: #23463b;
     }
     .gallery-swipe-hint {
       text-align: center;
@@ -2429,7 +2429,7 @@
     @media (min-width: 600px) { .modal-overlay { align-items: center; } }
     .modal-sheet {
       background: #ffffff;
-      border: 2px solid #ccfbf1;
+      border: 2px solid #e3d8bc;
       width: 100%;
       max-width: 450px;
       border-radius: 20px 20px 0 0;
@@ -2510,7 +2510,7 @@
       left: 0;
       right: 0;
       background: #ffffff;
-      border: 1px solid #ccfbf1;
+      border: 1px solid #e3d8bc;
       border-radius: 11px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.12);
       z-index: 50;
@@ -2545,7 +2545,7 @@
       cursor: pointer;
       text-align: center;
     }
-    .day-btn-toggle.active { background: #0f766e; color: white; border-color: #0f766e; }
+    .day-btn-toggle.active { background: #23463b; color: white; border-color: #23463b; }
     .theme-kfc .day-btn-toggle.active { background: var(--kfc-accent) !important; border-color: var(--kfc-accent) !important; }
     .theme-pepsi .day-btn-toggle.active { background: var(--pepsi-accent) !important; border-color: var(--pepsi-accent) !important; }
 
@@ -2564,7 +2564,7 @@
       background: transparent !important;
       padding: 3px 2px !important;
       font-weight: 800 !important;
-      color: #0f766e !important;
+      color: #23463b !important;
       font-size: 0.88rem !important;
       text-align: center;
       cursor: pointer;
@@ -2705,7 +2705,7 @@
     }
     .royal-alert-btn {
       width: 100%;
-      background: linear-gradient(135deg, #0d9488, #0f766e);
+      background: linear-gradient(135deg, #365f50, #23463b);
       color: #ffffff;
       border: none;
       padding: 10px 16px;
@@ -2713,13 +2713,13 @@
       font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 4px 12px rgba(35, 70, 59, 0.25);
       transition: all 0.2s ease;
     }
     .royal-alert-btn:hover {
-      background: linear-gradient(135deg, #0f766e, #115e59);
+      background: linear-gradient(135deg, #23463b, #2c4e43);
       transform: translateY(-1px);
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.35);
+      box-shadow: 0 6px 16px rgba(35, 70, 59, 0.35);
     }
     .royal-alert-btn:active {
       transform: translateY(0);
@@ -2909,7 +2909,7 @@
         
         <div style="display:flex; gap:8px;">
           <button type="button" style="flex:1; background:#f1f5f9; color:#475569; border:none; padding:9px; border-radius:9px; font-weight:700;" onclick="closePasswordModal()">Hủy</button>
-          <button type="submit" id="btn-verify-pass" style="flex:1; background:#0f766e; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:800; cursor:pointer;">Mở Khóa</button>
+          <button type="submit" id="btn-verify-pass" style="flex:1; background:#23463b; color:#fff; border:none; padding:9px; border-radius:9px; font-weight:800; cursor:pointer;">Mở Khóa</button>
         </div>
       </form>
     </div>
@@ -3458,7 +3458,7 @@
       let startX = 0;
       let isDragging = false;
       let isRefreshing = false;
-      let refreshDistance = 320;
+      let refreshDistance = 430;
       let readyToRefresh = false;
       const maxPull = 75;
 
@@ -3467,7 +3467,7 @@
             e.target.closest('button, input, select, textarea, a, #days-track')) return;
         if (scrollContainer.scrollTop <= 0 && window.scrollY <= 0) {
           const visibleHeight = window.visualViewport?.height || window.innerHeight;
-          refreshDistance = Math.min(320, Math.round(visibleHeight * 0.6));
+          refreshDistance = Math.min(430, Math.round(visibleHeight * 0.72));
           startY = e.touches[0].clientY;
           startX = e.touches[0].clientX;
           isDragging = true;
@@ -4037,7 +4037,7 @@
           loadingEl.style.display = 'block';
           loadingEl.innerHTML = `
             <div style="color:#b45309; background:#fef3c7; padding:10px; border-radius:10px; font-size:0.8rem; text-align:center;">
-              ⏳ Kết nối mạng hơi chậm... <button onclick="loadData()" style="margin-left:6px; padding:3px 10px; border-radius:6px; background:#0f766e; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button>
+              ⏳ Kết nối mạng hơi chậm... <button onclick="loadData()" style="margin-left:6px; padding:3px 10px; border-radius:6px; background:#23463b; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button>
             </div>
           `;
         }
@@ -4052,7 +4052,7 @@
             loadingEl.innerHTML = `
               <div style="color:#b91c1c; background:#fee2e2; padding:10px; border-radius:10px; font-size:0.8rem; text-align:left;">
                 ⚠️ Lỗi đọc Google Sheet: ${res.error}
-                <div style="margin-top:6px;"><button onclick="loadData()" style="padding:3px 10px; border-radius:6px; background:#0f766e; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button></div>
+                <div style="margin-top:6px;"><button onclick="loadData()" style="padding:3px 10px; border-radius:6px; background:#23463b; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button></div>
               </div>
             `;
           }
@@ -4084,7 +4084,7 @@
           loadingEl.innerHTML = `
             <div style="color:#b91c1c; background:#fee2e2; padding:10px; border-radius:10px; font-size:0.8rem; text-align:left;">
               ⚠️ Lỗi kết nối máy chủ: ${err ? (err.message || err.toString()) : 'Không xác định'}
-              <div style="margin-top:6px;"><button onclick="loadData()" style="padding:3px 10px; border-radius:6px; background:#0f766e; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button></div>
+              <div style="margin-top:6px;"><button onclick="loadData()" style="padding:3px 10px; border-radius:6px; background:#23463b; color:#fff; border:none; font-weight:700; cursor:pointer;">Thử lại</button></div>
             </div>
           `;
         }
@@ -4350,7 +4350,7 @@
               childLabel = 'THIÊN Ý';
             }
 
-            const dColor = DAY_COLORS[day] || { main: "#0f766e", bg: "#f0fdfa", border: "#ccfbf1", text: "#0f766e" };
+            const dColor = DAY_COLORS[day] || { main: "#23463b", bg: "#f0fdfa", border: "#e3d8bc", text: "#23463b" };
             const dayTitle = document.createElement('div');
             dayTitle.className = 'day-group-header';
             dayTitle.style.borderLeft = `3.5px solid ${dColor.main}`;
@@ -4398,7 +4398,7 @@
         notice.innerHTML = `
           <div class="smart-forward-badge">📅 THÔNG BÁO LỊCH HỌC</div>
           <div style="font-size:0.88rem; color:#1e293b;"><b>${currentLabel}</b> không có môn học nào.</div>
-          ${nextUpcoming ? `<div style="color:#0f766e; font-size:0.82rem; margin-top:2px;">👉 Lịch học tiếp theo: <b>${nextUpcoming.dayName} (${nextUpcoming.dateStr})</b></div>` : ''}
+          ${nextUpcoming ? `<div style="color:#23463b; font-size:0.82rem; margin-top:2px;">👉 Lịch học tiếp theo: <b>${nextUpcoming.dayName} (${nextUpcoming.dateStr})</b></div>` : ''}
         `;
         wrapper.appendChild(notice);
 
@@ -4412,7 +4412,7 @@
         ? `HÔM NAY • ${todayName.toUpperCase()}${dateText ? ' (' + dateText + ')' : ''}` 
         : `${targetDay.toUpperCase()}${dateText ? ' (' + dateText + ')' : ''}`;
       
-      const targetDayColor = DAY_COLORS[targetDay] || { main: "#0f766e", bg: "#f0fdfa", border: "#99f6e4" };
+      const targetDayColor = DAY_COLORS[targetDay] || { main: "#23463b", bg: "#f0fdfa", border: "#99f6e4" };
       let headerColor = targetDayColor;
       if (activeChild === 'KFC') {
         headerColor = { main: "#0284c7", bg: "#f0f9ff", border: "#87CEFF" };
