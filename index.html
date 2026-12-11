@@ -41,6 +41,8 @@
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
+    html { overscroll-behavior-y: none; }
+
     html, body {
       margin: 0;
       padding: 0;
@@ -3456,12 +3458,14 @@
       let startX = 0;
       let isDragging = false;
       let isRefreshing = false;
-      const threshold = 55;
+      const refreshDistance = 200;
+      let readyToRefresh = false;
       const maxPull = 75;
 
       touchArea.addEventListener('touchstart', (e) => {
-        if (isRefreshing) return;
-        if (scrollContainer.scrollTop <= 0) {
+        if (isRefreshing || e.touches.length !== 1 ||
+            e.target.closest('button, input, select, textarea, a, #days-track')) return;
+        if (scrollContainer.scrollTop <= 0 && window.scrollY <= 0) {
           startY = e.touches[0].clientY;
           startX = e.touches[0].clientX;
           isDragging = true;
@@ -3470,23 +3474,25 @@
 
       touchArea.addEventListener('touchmove', (e) => {
         if (!isDragging || isRefreshing) return;
+        if (e.touches.length !== 1) {
+          onTouchEnd({ type: 'touchcancel' });
+          return;
+        }
         const currentY = e.touches[0].clientY;
         const currentX = e.touches[0].clientX;
         const dy = currentY - startY;
         const dx = currentX - startX;
 
-        // Bỏ qua nếu vuốt ngang
-        if (Math.abs(dx) > Math.abs(dy)) {
-          return;
-        }
-
-        if (dy > 0 && scrollContainer.scrollTop <= 0) {
+        const pullingDown = dy > Math.abs(dx) && scrollContainer.scrollTop <= 0 && window.scrollY <= 0;
+        readyToRefresh = pullingDown && dy >= refreshDistance;
+        if (pullingDown) {
+          if (e.cancelable) e.preventDefault();
           ptrBox.classList.add('pulling');
           const pullDist = Math.min(dy * 0.42, maxPull);
           ptrBox.style.height = pullDist + 'px';
           ptrBox.style.opacity = Math.min(pullDist / 30, 1);
 
-          if (pullDist >= threshold) {
+          if (readyToRefresh) {
             ptrIcon.style.transform = 'rotate(180deg)';
             ptrText.innerText = 'Thả tay để cập nhật!';
           } else {
@@ -3497,15 +3503,16 @@
           ptrBox.style.height = '0px';
           ptrBox.style.opacity = '0';
         }
-      }, { passive: true });
+      }, { passive: false });
 
-      const onTouchEnd = () => {
+      const onTouchEnd = (event) => {
         if (!isDragging || isRefreshing) return;
         isDragging = false;
         ptrBox.classList.remove('pulling');
 
-        const currentHeight = parseFloat(ptrBox.style.height) || 0;
-        if (currentHeight >= threshold) {
+        const shouldRefresh = event.type === 'touchend' && readyToRefresh;
+        readyToRefresh = false;
+        if (shouldRefresh) {
           isRefreshing = true;
           if (navigator.vibrate) try { navigator.vibrate(15); } catch(e) {}
           ptrBox.style.height = '46px';
