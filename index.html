@@ -3583,8 +3583,8 @@
           return;
         }
 
-        // Bỏ qua nếu chạm vào nút bấm, liên kết bản đồ, gọi điện hoặc hộp thoại
-        if (e.target.closest('button, input, select, textarea, a, .bottom-action-container, #days-track, .calendar-bar-wrapper, .password-modal-overlay, .modal, .swal2-container')) {
+        // Bỏ qua nếu chạm vào nút bấm, liên kết khác ngoài địa chỉ, gọi điện hoặc hộp thoại
+        if (e.target.closest('button, input, select, textarea, a:not(.meta-chip-address), .bottom-action-container, #days-track, .calendar-bar-wrapper, .password-modal-overlay, .modal, .swal2-container')) {
           gestureState = 'ignored';
           return;
         }
@@ -3617,7 +3617,7 @@
       }, { passive: true });
 
       const onTouchEnd = (e) => {
-        if (gestureState !== 'horizontal') {
+        if (e.type !== 'touchend' || gestureState !== 'horizontal') {
           gestureState = 'idle';
           return;
         }
@@ -3632,6 +3632,7 @@
 
         // Ngưỡng vuốt ngang hợp lệ: khoảng cách ngang >= 42px và thời gian vuốt < 800ms
         if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2 && elapsed < 800) {
+          if (e.cancelable) e.preventDefault();
           if (dx < 0) {
             // Vuốt qua TRÁI (ngón tay gạt sang trái): Tiến tới ngày kế tiếp (vd: T5 -> T6)
             switchDayBySwipe('next');
@@ -3642,7 +3643,7 @@
         }
       };
 
-      touchArea.addEventListener('touchend', onTouchEnd);
+      touchArea.addEventListener('touchend', onTouchEnd, { passive: false });
       touchArea.addEventListener('touchcancel', onTouchEnd);
 
       // Hỗ trợ thêm phím mũi tên Trái / Phải trên máy tính hoặc bàn phím ngoài
