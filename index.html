@@ -3458,16 +3458,16 @@
       let startX = 0;
       let isDragging = false;
       let isRefreshing = false;
-      let refreshDistance = 360;
+      let refreshDistance = 400;
       let readyToRefresh = false;
       const maxPull = 75;
 
       touchArea.addEventListener('touchstart', (e) => {
         if (isRefreshing || e.touches.length !== 1 ||
-            e.target.closest('button, input, select, textarea, a, #days-track')) return;
+            e.target.closest('button, input, select, textarea, a:not(.meta-chip-address), #days-track')) return;
         if (scrollContainer.scrollTop <= 0 && window.scrollY <= 0) {
           const visibleHeight = window.visualViewport?.height || window.innerHeight;
-          refreshDistance = Math.min(360, Math.round(visibleHeight * 0.72));
+          refreshDistance = Math.min(400, Math.round(visibleHeight * 0.72));
           startY = e.touches[0].clientY;
           startX = e.touches[0].clientX;
           isDragging = true;
